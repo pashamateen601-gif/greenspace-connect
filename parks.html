@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parks - Find Your Greens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-brand">
+          <span class="logo-icon">🌿</span>
+          <a href="index.html" class="brand-name">GreenSpace Connect</a>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="parks.html">Parks</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="page page-results">
+      <div class="container">
+        <form id="parks-search" class="search-bar" role="search">
+          <input id="parks-q" type="text" class="search-input" placeholder="Search Bengaluru parks" aria-label="Filter parks" />
+          <button type="submit" class="search-button">Search</button>
+        </form>
+        <section aria-live="polite" id="parks-list" class="results-list" style="margin-top:16px"></section>
+      </div>
+    </main>
+
+    <script type="module" src="parks-data.js"></script>
+    <script type="module" src="parks.js"></script>
+  </body>
+  </html>
+
+

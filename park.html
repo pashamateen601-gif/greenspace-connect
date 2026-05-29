@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Park Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-brand">
+          <span class="logo-icon">🌿</span>
+          <a href="index.html" class="brand-name">GreenSpace Connect</a>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="parks.html">Parks</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="page page-park">
+      <div class="container">
+        <article class="park-card" id="park-card">
+          <div class="park-media">
+            <img id="park-image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" alt="Park image" />
+          </div>
+          <div class="park-content">
+            <h1 id="park-name">Park Name</h1>
+            <p class="park-location" id="park-location">Location</p>
+            <p class="park-description" id="park-description">Description</p>
+            <div class="park-actions">
+              <a class="back-link" href="parks.html">back</a>
+            <a class="maps-btn" id="open-maps" href="#" target="_blank" rel="noopener" aria-label="Google Maps" style="margin-left:12px">
+              <svg class="icon-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c-4.142 0-7.5 3.219-7.5 7.196 0 4.879 6.511 11.793 7.007 12.305a.75.75 0 0 0 1.086 0c.496-.512 7.007-7.426 7.007-12.305C19.5 5.219 16.142 2 12 2zm0 10.25a3.25 3.25 0 1 1 0-6.5 3.25 3.25 0 0 1 0 6.5z"></path></svg>
+              <span>Google Maps</span>
+            </a>
+              <button class="create-community-btn" id="open-create-community" style="margin-left:12px">
+                <span class="btn-icon">🌱</span>
+                <span>Create Community</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <section class="related-section">
+          <h2 class="section-title" style="text-align:left">More Parks</h2>
+          <div id="related" class="results-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Create Community Modal (Park page) -->
+    <div class="modal" id="create-community-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-dialog" role="document">
+        <button class="modal-close" id="close-create-community" aria-label="Close">✕</button>
+        <h3 class="modal-title">Create Community</h3>
+        <form id="create-community-form" class="modal-form" novalidate>
+          <div class="form-group">
+            <label for="community-purpose">What is the purpose of creating this community?</label>
+            <textarea id="community-purpose" name="purpose" rows="4" placeholder="Describe the goal and impact" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="community-members">How many members do you need?</label>
+            <div class="number-stepper">
+              <button type="button" class="stepper-btn" id="members-decrease" aria-label="Decrease">−</button>
+              <input type="number" id="community-members" name="members" value="10" min="1" inputmode="numeric" required />
+              <button type="button" class="stepper-btn" id="members-increase" aria-label="Increase">+</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="community-contribution">What are you contributing to this community?</label>
+            <input type="text" id="community-contribution" name="contribution" placeholder="e.g., organizing events, resources, mentorship" required />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="community-date">When will this community start?</label>
+              <input type="date" id="community-date" name="date" required />
+            </div>
+            <div class="form-group">
+              <label for="community-time">What time?</label>
+              <input type="time" id="community-time" name="time" required />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Submit</button>
+            <button type="button" class="btn-secondary" id="cancel-create-community">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="parks-data.js"></script>
+    <script type="module" src="park.js"></script>
+  </body>
+  </html>
+
+

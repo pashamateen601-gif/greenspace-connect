@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenSpace Connect - Environmental Awareness Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-brand">
+          <span class="logo-icon">🌿</span>
+          <span class="brand-name">GreenSpace Connect</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="parks.html">Parks</a></li>
+          <li><a href="#map">Discover</a></li>
+          <li><a href="#features">Features</a></li>
+          <!-- <li><a href="#community">Community</a></li> -->
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Connect with Nature in Your Community</h1>
+        <p class="hero-subtitle">Discover, explore, and protect local green spaces. Join thousands making a difference in their neighborhoods.</p>
+        <!-- <button class="cta-button">Get Started</button> -->
+      </div>
+      <!-- <div class="model-3d"> -->
+        <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.77/build/spline-viewer.js"></script>
+<spline-viewer class="robot-3d" url="https://prod.spline.design/ofLDP0lXWy7U1kYK/scene.splinecode"></spline-viewer>
+
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="map-section">
+      <div class="container">
+        <h2 class="section-title">Discover Green Spaces Near You</h2>
+        <p class="section-subtitle">Find parks, gardens, and nature trails in your area</p>
+        <div class="map-container">
+          
+          <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.77/build/spline-viewer.js"></script>
+          <spline-viewer class="map-3d" id="hide-watermark" url="https://prod.spline.design/kevfLVLS4IIs6zZ2/scene.splinecode"></spline-viewer>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Simple ways to make an impact</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Check In at Parks</h3>
+            <p>Visit local green spaces and track your environmental footprint</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🚨</div>
+            <h3>Report Issues</h3>
+            <p>Help maintain parks by reporting litter, damage, or maintenance needs</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <h3>Join Eco-Challenges</h3>
+            <p>Participate in community challenges and sustainability goals</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="community-section">
+      <div class="container">
+        <h2 class="section-title">Join Our Community</h2>
+        <p class="section-subtitle">Connect with organizations and volunteers making a difference</p>
+        <div class="community-grid">
+          <div class="community-card">
+            <div class="community-image">
+              <span class="community-icon">🌍</span>
+            </div>
+            <h3>Local NGOs</h3>
+            <p>Partner with environmental organizations in your area</p>
+            <button class="learn-more-btn">Learn More</button>
+          </div>
+          <div class="community-card">
+            <div class="community-image">
+              <span class="community-icon">🤝</span>
+            </div>
+            <h3>Volunteer Programs</h3>
+            <p>Join community cleanup events and tree planting initiatives</p>
+            <button class="learn-more-btn">Learn More</button>
+          </div>
+          <div class="community-card">
+            <div class="community-image">
+              <span class="community-icon">🌱</span>
+            </div>
+            <h3>Eco-Projects</h3>
+            <p>Support local sustainability and conservation projects</p>
+            <button class="learn-more-btn">Learn More</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <div class="spline-container">
+      <spline-viewer 
+        id="splineModel"
+        class="spline-frame"
+        url="https://prod.spline.design/8gPTI-K0ro44i5C0/scene.splinecode">
+      </spline-viewer>
+    </div>
+    
+    <script type="module" src="/main.js"></script>
+    <script type="module" src="/parks-data.js"></script>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.77/build/spline-viewer.js"></script>
+<spline-viewer url="undefined"></spline-viewer>
+
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const viewer = document.querySelector("#hide-watermark"); // select by ID
+  
+    function hideWatermark() {
+      const shadow = viewer.shadowRoot;
+      if (!shadow) return false;
+  
+      const logo = shadow.querySelector("#logo"); // watermark inside shadow DOM
+      if (logo) {
+        logo.style.display = "none"; // hide watermark
+        console.log("✅ Spline watermark hidden");
+        return true;
+      }
+      return false;
+    }
+  
+    // Poll until the logo exists (Spline loads asynchronously)
+    const interval = setInterval(() => {
+      const done = hideWatermark();
+      if (done) clearInterval(interval);
+    }, 200);
+  });
+  </script>
+  
+
+  </body>
+</html>
